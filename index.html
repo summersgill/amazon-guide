@@ -1,1 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amazon Operations Guide — FBA, Vendor & 3PL</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
+  :root {
+    --bg-primary: #ffffff;
+    --bg-secondary: #f5f5f4;
+    --bg-tertiary: #f0efec;
+    --text-primary: #1a1a18;
+    --text-secondary: #5a5a57;
+    --text-tertiary: #8a8a85;
+    --border-light: rgba(0,0,0,0.1);
+    --border-mid: rgba(0,0,0,0.18);
+    --border-strong: rgba(0,0,0,0.28);
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg-primary: #1e1e1c;
+      --bg-secondary: #28281f;
+      --bg-tertiary: #111110;
+      --text-primary: #f0efeb;
+      --text-secondary: #a0a09a;
+      --text-tertiary: #6a6a65;
+      --border-light: rgba(255,255,255,0.08);
+      --border-mid: rgba(255,255,255,0.14);
+      --border-strong: rgba(255,255,255,0.22);
+    }
+    .badge-blue { background: #0C447C !important; color: #B5D4F4 !important; }
+    .badge-teal { background: #085041 !important; color: #9FE1CB !important; }
+    .badge-amber { background: #633806 !important; color: #FAC775 !important; }
+    .badge-red { background: #791F1F !important; color: #F7C1C1 !important; }
+    .badge-purple { background: #3C3489 !important; color: #CECBF6 !important; }
+    .pro-item { background: #1c2e10 !important; color: #C0DD97 !important; }
+    .con-item { background: #2e1010 !important; color: #F7C1C1 !important; }
+    .tag-green { background: #1c2e10 !important; color: #C0DD97 !important; }
+    .tag-red { background: #2e1010 !important; color: #F7C1C1 !important; }
+    .tag-amber { background: #2e1a06 !important; color: #FAC775 !important; }
+    .tag-blue { background: #0C2240 !important; color: #B5D4F4 !important; }
+    .alert-warn { background: #2e1a06 !important; color: #FAC775 !important; border-color: #854F0B !important; }
+    .alert-info { background: #0a1e35 !important; color: #B5D4F4 !important; border-color: #185FA5 !important; }
+    .alert-success { background: #111e08 !important; color: #C0DD97 !important; border-color: #3B6D11 !important; }
+    .alert-danger { background: #2e1010 !important; color: #F7C1C1 !important; border-color: #A32D2D !important; }
+    .metric-card { background: #28281f !important; }
+    .step-num { background: #0C2240 !important; color: #B5D4F4 !important; }
+    .compare-card.featured { border-color: #378ADD !important; }
+    th { background: #28281f !important; }
+    .tldr { background: #111e08 !important; border-color: #1D9E75 !important; }
+    .b-blue { background: #0C2240 !important; color: #B5D4F4 !important; }
+    .b-teal { background: #042e20 !important; color: #9FE1CB !important; }
+    .b-amber { background: #2e1a06 !important; color: #FAC775 !important; }
+    .b-red { background: #2e1010 !important; color: #F7C1C1 !important; }
+    .b-purple { background: #1e1a40 !important; color: #CECBF6 !important; }
+    .remember { background: #2e1a06 !important; color: #FAC775 !important; }
+    .all-done { background: #111e08 !important; border-color: #3B6D11 !important; }
+    .all-done h2 { color: #C0DD97 !important; }
+    .all-done p { color: #9FE1CB !important; }
+    .tn.done { background: #111e08 !important; color: #9FE1CB !important; border-color: #3B6D11 !important; }
+    .read-btn.done-btn { background: #111e08 !important; color: #9FE1CB !important; border-color: #3B6D11 !important; }
+  }
+
+  body {
+    font-family: var(--font);
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* ─── Layout ─── */
+  .page-header {
+    background: var(--bg-primary);
+    border-bottom: 0.5px solid var(--border-light);
+    padding: 1.25rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .page-header-left h1 { font-size: 17px; font-weight: 600; }
+  .page-header-left p { font-size: 12px; color: var(--text-secondary); margin-top: 1px; }
+  .header-badge { font-size: 11px; font-weight: 500; padding: 4px 12px; border-radius: 99px; background: #E6F1FB; color: #0C447C; }
+
+  .container { max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem; }
+
+  /* ─── Section nav ─── */
+  .section-nav {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+    background: var(--bg-primary);
+    border: 0.5px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: 8px;
+    margin-bottom: 1.5rem;
+  }
+  .snav-btn {
+    padding: 7px 14px;
+    font-size: 13px;
+    font-weight: 500;
+    border: none;
+    background: transparent;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    color: var(--text-secondary);
+    transition: all 0.15s;
+    font-family: var(--font);
+  }
+  .snav-btn:hover { background: var(--bg-secondary); color: var(--text-primary); }
+  .snav-btn.active { background: var(--bg-secondary); color: var(--text-primary); }
+
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* ─── Cards ─── */
+  .card {
+    background: var(--bg-primary);
+    border: 0.5px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1rem;
+  }
+  .card h2 { font-size: 16px; font-weight: 600; margin-bottom: 0.75rem; }
+  .card h3 { font-size: 13px; font-weight: 600; margin-bottom: 0.5rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.04em; }
+  .card p { font-size: 14px; line-height: 1.7; color: var(--text-secondary); margin-bottom: 0.75rem; }
+  .card p:last-child { margin-bottom: 0; }
+
+  /* ─── Badges ─── */
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 99px;
+    margin-bottom: 0.75rem;
+  }
+  .badge-blue { background: #E6F1FB; color: #0C447C; }
+  .badge-teal { background: #E1F5EE; color: #085041; }
+  .badge-amber { background: #FAEEDA; color: #633806; }
+  .badge-red { background: #FCEBEB; color: #791F1F; }
+  .badge-purple { background: #EEEDFE; color: #3C3489; }
+
+  /* ─── Compare grid ─── */
+  .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  @media (max-width: 580px) { .compare-grid { grid-template-columns: 1fr; } }
+  .compare-card {
+    background: var(--bg-primary);
+    border: 0.5px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+  }
+  .compare-card.featured { border: 2px solid #185FA5; }
+  .compare-card h2 { font-size: 15px; font-weight: 600; margin-bottom: 0.5rem; }
+  .compare-card p { font-size: 13px; line-height: 1.6; color: var(--text-secondary); margin-bottom: 0.75rem; }
+  .pros-cons { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 0.75rem; }
+  .pro-item, .con-item { font-size: 12px; padding: 5px 9px; border-radius: var(--radius-md); line-height: 1.5; }
+  .pro-item { background: #EAF3DE; color: #27500A; }
+  .con-item { background: #FCEBEB; color: #791F1F; }
+
+  /* ─── Workflow steps ─── */
+  .workflow-step { display: flex; gap: 1rem; padding: 1rem 0; border-bottom: 0.5px solid var(--border-light); }
+  .workflow-step:last-child { border-bottom: none; }
+  .step-num {
+    width: 28px; height: 28px; min-width: 28px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 600;
+    background: #E6F1FB; color: #185FA5;
+  }
+  .step-content h4 { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .step-content p { font-size: 13px; color: var(--text-secondary); line-height: 1.6; margin: 0; }
+
+  /* ─── Alerts ─── */
+  .alert {
+    padding: 1rem;
+    border-radius: var(--radius-md);
+    margin-bottom: 1rem;
+    font-size: 13px;
+    line-height: 1.6;
+    border-left: 3px solid;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+  }
+  .alert-warn { background: #FAEEDA; color: #633806; border-color: #BA7517; }
+  .alert-info { background: #E6F1FB; color: #0C447C; border-color: #185FA5; }
+  .alert-success { background: #EAF3DE; color: #27500A; border-color: #3B6D11; }
+  .alert-danger { background: #FCEBEB; color: #791F1F; border-color: #A32D2D; }
+  .alert strong { font-weight: 600; }
+
+  /* ─── Tables ─── */
+  .table-wrap { overflow-x: auto; margin-bottom: 1rem; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th {
+    text-align: left; padding: 8px 10px;
+    background: var(--bg-secondary);
+    font-weight: 600; color: var(--text-secondary);
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em;
+    border-bottom: 0.5px solid var(--border-light);
+  }
+  td {
+    padding: 10px 10px;
+    border-bottom: 0.5px solid var(--border-light);
+    color: var(--text-primary);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+  tr:last-child td { border-bottom: none; }
+
+  /* ─── Tags ─── */
+  .tag { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 99px; font-weight: 600; }
+  .tag-green { background: #EAF3DE; color: #3B6D11; }
+  .tag-red { background: #FCEBEB; color: #A32D2D; }
+  .tag-amber { background: #FAEEDA; color: #854F0B; }
+  .tag-blue { background: #E6F1FB; color: #185FA5; }
+
+  /* ─── Metric cards ─── */
+  .metric-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 1rem; }
+  @media (max-width: 480px) { .metric-grid { grid-template-columns: 1fr; } }
+  .metric-card { background: var(--bg-secondary); border-radius: var(--radius-md); padding: 1rem; }
+  .metric-card .label { font-size: 12px; color: var(--text-secondary); margin-bottom: 4px; }
+  .metric-card .value { font-size: 22px; font-weight: 600; }
+  .metric-good { color: #0F6E56; }
+  .metric-warn { color: #854F0B; }
+  .metric-danger { color: #A32D2D; }
+  .metric-card .desc { font-size: 11px; color: var(--text-tertiary); margin-top: 2px; }
+
+  /* ─── Checklists ─── */
+  .checklist { list-style: none; }
+  .checklist li { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; border-bottom: 0.5px solid var(--border-light); font-size: 14px; line-height: 1.6; }
+  .checklist li:last-child { border-bottom: none; }
+  .check-box {
+    width: 20px; height: 20px; min-width: 20px;
+    border: 1.5px solid var(--border-mid);
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.15s;
+    margin-top: 1px;
+  }
+  .check-box.checked { background: #1D9E75; border-color: #1D9E75; }
+  .check-box.checked::after {
+    content: '';
+    width: 10px; height: 6px;
+    border-left: 2px solid white;
+    border-bottom: 2px solid white;
+    transform: rotate(-45deg) translateY(-2px);
+    display: block;
+  }
+  .check-label { flex: 1; }
+  .check-label .why { font-size: 12px; color: var(--text-tertiary); margin-top: 2px; }
+  .check-label.done { text-decoration: line-through; color: var(--text-tertiary); }
+  .progress-row { display: flex; align-items: center; gap: 12px; margin-top: 1rem; }
+  .prog-text { font-size: 13px; color: var(--text-secondary); }
+  .prog-track { flex: 1; background: var(--bg-secondary); border-radius: 99px; height: 8px; overflow: hidden; }
+  .prog-bar { height: 100%; border-radius: 99px; transition: width 0.3s; }
+  .reset-btn {
+    font-size: 12px; padding: 5px 12px;
+    border: 0.5px solid var(--border-mid);
+    background: var(--bg-primary);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    color: var(--text-secondary);
+    font-family: var(--font);
+  }
+  .reset-btn:hover { background: var(--bg-secondary); }
+
+  /* ─── Crash course styles ─── */
+  .top-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.25rem; flex-wrap: wrap; gap: 8px; }
+  .top-bar-left .topic-label { font-size: 11px; color: var(--text-tertiary); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 3px; }
+  .top-bar-left h2 { font-size: 18px; font-weight: 600; }
+  .topic-nav { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 1.25rem; }
+  .tn {
+    padding: 5px 13px; font-size: 12px; font-weight: 500;
+    border: 0.5px solid var(--border-mid);
+    background: var(--bg-primary);
+    border-radius: 99px;
+    cursor: pointer;
+    color: var(--text-secondary);
+    transition: all 0.15s;
+    font-family: var(--font);
+  }
+  .tn:hover { background: var(--bg-secondary); color: var(--text-primary); }
+  .tn.done { background: #EAF3DE; color: #3B6D11; border-color: #C0DD97; }
+  .tn.active { background: var(--bg-secondary); color: var(--text-primary); border-color: var(--border-strong); }
+  .card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 1rem; }
+  .card-meta .topic-num { font-size: 11px; color: var(--text-tertiary); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 3px; }
+  .read-btn {
+    padding: 6px 14px; font-size: 12px; font-weight: 500;
+    border: 0.5px solid var(--border-mid);
+    background: var(--bg-secondary);
+    border-radius: var(--radius-md);
+    cursor: pointer; white-space: nowrap;
+    color: var(--text-secondary);
+    transition: all 0.15s;
+    flex-shrink: 0;
+    font-family: var(--font);
+  }
+  .read-btn:hover { background: var(--bg-primary); color: var(--text-primary); }
+  .read-btn.done-btn { background: #EAF3DE; color: #3B6D11; border-color: #C0DD97; }
+  .tldr {
+    font-size: 14px; font-weight: 500; color: var(--text-primary);
+    margin-bottom: 0.75rem;
+    padding: 0.75rem 1rem;
+    background: #EAF3DE;
+    border-radius: var(--radius-md);
+    border-left: 3px solid #1D9E75;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+  }
+  .points { list-style: none; margin-bottom: 0.75rem; }
+  .points li { display: flex; gap: 10px; padding: 7px 0; border-bottom: 0.5px solid var(--border-light); font-size: 13px; line-height: 1.6; color: var(--text-secondary); }
+  .points li:last-child { border-bottom: none; }
+  .bullet {
+    width: 20px; min-width: 20px; height: 20px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 700;
+    margin-top: 1px;
+  }
+  .b-blue { background: #E6F1FB; color: #185FA5; }
+  .b-teal { background: #E1F5EE; color: #0F6E56; }
+  .b-amber { background: #FAEEDA; color: #854F0B; }
+  .b-red { background: #FCEBEB; color: #A32D2D; }
+  .b-purple { background: #EEEDFE; color: #534AB7; }
+  .remember {
+    font-size: 12px; color: #633806;
+    background: #FAEEDA;
+    border-radius: var(--radius-md);
+    padding: 8px 12px;
+    margin-top: 0.75rem;
+  }
+  .remember strong { font-weight: 600; }
+  .all-done {
+    display: none;
+    background: #EAF3DE;
+    border: 0.5px solid #C0DD97;
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+  .all-done-icon { font-size: 32px; margin-bottom: 0.5rem; }
+  .all-done h2 { font-size: 16px; font-weight: 600; color: #27500A; margin-bottom: 0.5rem; }
+  .all-done p { font-size: 13px; color: #3B6D11; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  @media (max-width: 560px) { .two-col { grid-template-columns: 1fr; } }
+
+  /* ─── Footer ─── */
+  .page-footer {
+    text-align: center;
+    padding: 2rem;
+    font-size: 12px;
+    color: var(--text-tertiary);
+    border-top: 0.5px solid var(--border-light);
+    margin-top: 2rem;
+  }
+</style>
+</head>
+<body>
+
+<header class="page-header">
+  <div class="page-header-left">
+    <h1>Amazon Operations Guide</h1>
+    <p>FBA · Vendor Central · 3PL · Mintsoft</p>
+  </div>
+  <span class="header-badge">3PL Warehouse Reference</span>
+</header>
+
+<div class="container">
+
+  <nav class="section-nav" role="navigation" aria-label="Guide sections">
+    <button class="snav-btn active" onclick="showSection('crash', this)">&#9889; Crash Course</button>
+    <button class="snav-btn" onclick="showSection('overview', this)">Overview</button>
+    <button class="snav-btn" onclick="showSection('fba', this)">FBA Deep Dive</button>
+    <button class="snav-btn" onclick="showSection('vendor', this)">Vendor Central</button>
+    <button class="snav-btn" onclick="showSection('warehouse', this)">Warehouse Ops</button>
+    <button class="snav-btn" onclick="showSection('checklist', this)">Checklists</button>
+    <button class="snav-btn" onclick="showSection('metrics', this)">Metrics</button>
+    <button class="snav-btn" onclick="showSection('mintsoft', this)">Mintsoft</button>
+  </nav>
+
+  <!-- ══════════════════════════════════════════════
+       CRASH COURSE
+  ══════════════════════════════════════════════ -->
+  <div id="sec-crash" class="section active">
+
+    <div class="top-bar">
+      <div class="top-bar-left">
+        <div class="topic-label">Crash course</div>
+        <h2 style="font-size:18px;font-weight:600;">Get up to speed: Amazon in 10 topics</h2>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span class="prog-text" id="cc-prog-text">0 of 10 read</span>
+        <div class="prog-track" style="width:120px;"><div class="prog-bar" id="cc-prog-fill" style="width:0%;background:#1D9E75;"></div></div>
+      </div>
+    </div>
+
+    <div class="topic-nav" id="topic-nav">
+      <button class="tn active" onclick="jumpTo(0,this)">1 · What is Amazon?</button>
+      <button class="tn" onclick="jumpTo(1,this)">2 · FBA basics</button>
+      <button class="tn" onclick="jumpTo(2,this)">3 · Vendor Central</button>
+      <button class="tn" onclick="jumpTo(3,this)">4 · Labels &amp; barcodes</button>
+      <button class="tn" onclick="jumpTo(4,this)">5 · Packing rules</button>
+      <button class="tn" onclick="jumpTo(5,this)">6 · Account health</button>
+      <button class="tn" onclick="jumpTo(6,this)">7 · Fees</button>
+      <button class="tn" onclick="jumpTo(7,this)">8 · Chargebacks</button>
+      <button class="tn" onclick="jumpTo(8,this)">9 · 3PL strategy</button>
+      <button class="tn" onclick="jumpTo(9,this)">10 · Mintsoft</button>
+    </div>
+
+    <div id="cc-all-done" class="all-done">
+      <div class="all-done-icon">&#10003;</div>
+      <h2>Crash course complete</h2>
+      <p>You now know the essentials. Use the full guide tabs above for deeper detail on any topic.</p>
+    </div>
+
+    <!-- CC Card 0 -->
+    <div class="card" id="cc-card-0">
+      <div class="card-header">
+        <div class="card-meta">
+          <div class="topic-num">Topic 1 of 10 &middot; 1 min read</div>
+          <h2>What is Amazon — and which model are you using?</h2>
+        </div>
+        <button class="read-btn" onclick="ccMarkDone(0,this)">Mark read</button>
+      </div>
+      <div class="tldr">Amazon is a marketplace + logistics machine. You interact with it in one of two ways: as a supplier (Vendor) or as a retailer using their warehouse (FBA).</div>
+      <ul class="points">
+        <li><span class="bullet b-blue">1P</span><span><strong>Vendor Central</strong> — Amazon is your customer. They send you a PO, you ship pallets to them, they sell it. Invite-only. You lose pricing control.</span></li>
+        <li><span class="bullet b-teal">3P</span><span><strong>Seller Central / FBA</strong> — You're the retailer. You send stock to Amazon's warehouses. When someone buys, Amazon picks, packs and ships it. You pay fees but stay in control.</span></li>
+        <li><span class="bullet b-amber">FBM</span><span><strong>Fulfilled by Merchant</strong> — You list on Amazon but fulfil orders from your own warehouse. No Amazon storage fees but no Prime badge either.</span></li>
+        <li><span class="bullet b-purple">3PL</span><span><strong>Your role</strong> — As a 3PL you're most likely running FBA for clients, meaning you prep and ship stock to Amazon on their behalf. You are the warehouse behind the scenes.</span></li>
+      </ul>
+      <div class="remember"><strong>Remember:</strong> Most 3PLs run a hybrid — FBA for fast B2C items, FBM from their own warehouse for bulk B2B orders.</div>
+    </div>
+
+    <!-- CC Card 1 -->
+    <div class="card" id="cc-card-1">
+      <div class="card-header">
+        <div class="card-meta">
+          <div class="topic-num">Topic 2 of 10 &middot; 1 min read</div>
+          <h2>FBA in 60 seconds</h2>
+        </div>
+        <button class="read-btn" onclick="ccMarkDone(1,this)">Mark read</button>
+      </div>
+      <div class="tldr">You send stock to Amazon's fulfilment centres. Amazon stores it. Customer buys it. Amazon ships it. You get paid (minus fees) every two weeks.</div>
+      <ul class="points">
+        <li><span class="bullet b-blue">A</span><span>Create a <strong>Shipping Plan</strong> in Seller Central — your permission slip to send stock. It generates all the labels you need.</span></li>
+        <li><span class="bullet b-blue">B</span><span>Label every unit with an <strong>FNSKU</strong> (Amazon's own barcode, unique to your seller account). Stick it over the manufacturer's barcode.</span></li>
+        <li><span class="bullet b-blue">C</span><span>Pack and prep units to Amazon's spec (polybagging, bubble wrap, etc. depending on product type). Box it up, seal with H-tape, apply Box ID label.</span></li>
+        <li><span class="bullet b-blue">D</span><span>Send the <strong>ASN</strong> (Advanced Shipping Notice) before goods leave — tells Amazon what's coming. Book a carrier. Mark as "Shipped" in Seller Central.</span></li>
+        <li><span class="bullet b-blue">E</span><span>Amazon receives, checks in stock (1–5 days), and it goes live for sale. Monitor your inventory dashboard for discrepancies or defects.</span></li>
+      </ul>
+      <div class="remember"><strong>Watch out:</strong> Amazon assigns which FC you send to — you don't choose. Sometimes they split a shipment across multiple FCs.</div>
+    </div>
+
+    <!-- CC Card 2 -->
+    <div class="card" id="cc-card-2">
+      <div class="card-header">
+        <div class="card-meta">
+          <div class="topic-num">Topic 3 of 10 &middot; 1 min read</div>
+          <h2>Vendor Central in 60 seconds</h2>
+        </div>
+        <button class="read-btn" onclick="ccMarkDone(2,this)">Mark read</button>
+      </div>
+      <div class="tldr">Amazon sends you a Purchase Order. You fulfil it exactly as specified. Amazon pays you on invoice terms (Net 30–90 days). Any mistake = automatic chargeback deducted from your payment.</div>
+      <ul class="points">
+        <li><span class="bullet b-purple">1</span><span>PO arrives in Vendor Central. You have ~7 days to <strong>confirm or cancel</strong> line items. Only confirm what you can actually ship on time.</span></li>
+        <li><span class="bullet b-purple">2</span><span>Prep to <strong>Vendor Compliance spec</strong> — stricter than FBA. Exact pallet dimensions, stacking patterns, label positions are prescribed.</span></li>
+        <li><span class="bullet b-purple">3</span><span>Book a <strong>delivery appointment</strong> at the FC via Carrier Central. Amazon FCs will refuse unannounced trucks.</span></li>
+        <li><span class="bullet b-purple">4</span><span>Send the ASN before despatch. Submit your <strong>invoice</strong> in Vendor Central after delivery — you don't get paid until you invoice.</span></li>
+        <li><span class="bullet b-purple">5</span><span>Check the receipt in Vendor Central. If counts differ from what you sent, raise a discrepancy quickly — the dispute window closes fast.</span></li>
+      </ul>
+      <div class="remember"><strong>Remember:</strong> Vendor chargebacks are automated and deducted without warning. Your best defence is perfect compliance every single time.</div>
+    </div>
+
+    <!-- CC Card 3 -->
+    <div class="card" id="cc-card-3">
+      <div class="card-header">
+        <div class="card-meta">
+          <div class="topic-num">Topic 4 of 10 &middot; 1 min read</div>
+          <h2>Labels and barcodes — the most common mistake</h2>
+        </div>
+        <button class="read-btn" onclick="ccMarkDone(3,this)">Mark read</button>
+      </div>
+      <div class="tldr">Using the wrong barcode is the #1 cause of FBA rejections and "lost" inventory. There are four labels your team needs to know.</div>
+      <ul class="points">
+        <li><span class="bullet b-teal">F</span><span><strong>FNSKU</strong> — printed from Seller Central. Goes on every individual unit, over the manufacturer barcode. Ties that unit to your seller account specifically. Never skip this.</span></li>
+        <li><span class="bullet b-teal">B</span><span><strong>Box ID label</strong> — printed from your Shipping Plan. One per master carton. Must go on the flat side of the box — never the top flap or corner.</span></li>
+        <li><span class="bullet b-purple">V</span><span><strong>Vendor carton label</strong> — for Vendor Central shipments only. Amazon specifies the exact format. Completely different from FBA labels — do not mix them up.</span></li>
+        <li><span class="bullet b-purple">P</span><span><strong>Pallet label</strong> — Vendor Central palletised shipments. All 4 sides of the pallet plus the top. Not just 2 sides — all 4.</span></li>
+        <li><span class="bullet b-red">X</span><span><strong>Never</strong> use the manufacturer UPC/EAN as the only barcode on an FBA unit. It causes your stock to be commingled with other sellers' identical items.</span></li>
+      </ul>
+      <div class="remember"><strong>Quick rule:</strong> Cover or remove every old barcode on cartons before reusing them. Amazon's scanners will pick up any stray barcode and misidentify your shipment.</div>
+    </div>
+
+    <!-- CC Card 4 -->
+    <div class="card" id="cc-card-4">
+      <div class="card-header">
+        <div class="card-meta">
+          <div class="topic-num">Topic 5 of 10 &middot; 1 min read</div>
+          <h2>Packing rules — what trips up warehouse teams</h2>
+        </div>
+        <button class="read-btn" onclick="ccMarkDone(4,this)">Mark read</button>
+      </div>
+      <div class="tldr">Amazon's prep requirements are product-specific. Getting them wrong means rejected shipments or prep fees charged to your account.</div>
+      <ul class="points">
+        <li><span class="bullet b-blue">L</span><span><strong>Liquids</strong> — poly-bag sealed + suffocation warning if the bag opening is wider than 5 inches. Lid must be secure.</span></li>
+        <li><span class="bullet b-blue">G</span><span><strong>Fragile / glass</strong> — bubble wrap minimum 2 inches on all sides. Shake the packed box — if you feel movement, add more void fill. This is the no-shake rule.</span></li>
+        <li><span class="bullet b-blue">A</span><span><strong>Apparel</strong> — poly-bag sealed. Multi-piece sets bagged together. Suffocation warning on bags wider than 5 inches.</span></li>
+        <li><span class="bullet b-blue">S</span><span><strong>Sets / bundles</strong> — "Sold as set — do not separate" sticker on every unit. The bundle FNSKU on the whole unit, not individual pieces inside.</span></li>
+        <li><span class="bullet b-amber">C</span><span><strong>Cartons</strong> — max 23kg per box. Seal with H-tape (top seam + bottom seam + both side edges). One SKU per carton unless declared as mixed.</span></li>
+      </ul>
+      <div class="remember"><strong>Pro tip:</strong> Print a laminated visual prep guide for each product type and pin it above the packing station. Staff should see the rules at the exact point where they need them.</div>
+    </div>
+
+    <!-- CC Card 5 -->
+    <div class="card" id="cc-card-5">
+      <div class="card-header">
+        <div class="card-meta">
+          <div class="topic-num">Topic 6 of 10 &middot; 1 min read</div>
+          <h2>Account health — the 3 numbers that matter</h2>
+        </div>
+        <button class="read-btn" onclick="ccMarkDone(5,this)">Mark read</button>
+      </div>
+      <div class="tldr">Amazon scores your performance constantly. Drop below their thresholds and they suppress your listings or suspend your account — with very little warning.</div>
+      <ul class="points">
+        <li><span class="bullet b-teal">1</span><span><strong>Order Defect Rate (ODR) — keep below 1%.</strong> Caused by negative feedback, A-to-Z claims, and chargebacks. For FBA orders, ODR usually comes from listing issues (wrong photos, wrong description).</span></li>
+        <li><span class="bullet b-teal">2</span><span><strong>Pre-Fulfil Cancellation Rate — keep below 2.5%.</strong> Caused by cancelling FBM orders because you ran out of stock. Fix: keep Mintsoft synced to Seller Central so you never oversell.</span></li>
+        <li><span class="bullet b-teal">3</span><span><strong>Valid Tracking Rate (VTR) — keep above 95%.</strong> Every FBM despatch needs a valid tracking number uploaded to Amazon. Automate this from Mintsoft — never upload tracking manually.</span></li>
+        <li><span class="bullet b-amber">+</span><span><strong>Inventory Performance Index (IPI)</strong> — scores your FBA stock health. Penalises you for excess slow-moving inventory. Keep it high by turning stock over regularly.</span></li>
+        <li><span class="bullet b-red">!</span><span><strong>Stranded inventory</strong> — stock in an FC with no active listing. You pay storage fees on it but it earns nothing. Check the Fix Stranded Inventory report every week.</span></li>
+      </ul>
+      <div class="remember"><strong>Daily habit:</strong> Check the Account Health page in Seller Central every morning — takes 30 seconds and catches problems before they escalate.</div>
+    </div>
+
+    <!-- CC Card 6 -->
+    <div class="card" id="cc-card-6">
+      <div class="card-header">
+        <div class="card-meta">
+          <div class="topic-num">Topic 7 of 10 &middot; 1 min read</div>
+          <h2>FBA fees — what you're actually paying for</h2>
+        </div>
+        <button class="read-btn" onclick="ccMarkDone(6,this)">Mark read</button>
+      </div>
+      <div class="tldr">FBA has four main fees. Three are predictable and manageable. One (long-term storage) will quietly destroy your margins if you ignore it.</div>
+      <ul class="points">
+        <li><span class="bullet b-blue">F</span><span><strong>Fulfilment fee</strong> — charged per unit sold. Covers pick, pack, ship, and returns. Based on size and weight. Unavoidable — bake it into your pricing.</span></li>
+        <li><span class="bullet b-blue">S</span><span><strong>Monthly storage fee</strong> — charged on cubic feet of space used. Doubles in Q4 (Oct–Dec). Send only what you expect to sell. Pull slow stock before October.</span></li>
+        <li><span class="bullet b-red">L</span><span><strong>Long-term storage fee</strong> — hits at the 365-day mark. Very expensive. Set a calendar reminder to review slow-moving FBA stock and create removal orders before the anniversary date.</span></li>
+        <li><span class="bullet b-amber">P</span><span><strong>Inbound placement fee</strong> (new 2024) — charged when Amazon distributes your stock across multiple FCs. Avoid it by sending to multiple FC addresses yourself.</span></li>
+        <li><span class="bullet b-red">!</span><span><strong>Prep / relabelling fee</strong> — Amazon charges you to fix improperly prepped or labelled units. 100% preventable. Get prep right before goods leave your dock.</span></li>
+      </ul>
+      <div class="remember"><strong>Rule of thumb:</strong> If a product is slow-selling, heavy, or bulky — don't use FBA. The maths doesn't work. Use FBM from your own warehouse instead.</div>
+    </div>
+
+    <!-- CC Card 7 -->
+    <div class="card" id="cc-card-7">
+      <div class="card-header">
+        <div class="card-meta">
+          <div class="topic-num">Topic 8 of 10 &middot; 1 min read</div>
+          <h2>Chargebacks — how to avoid losing money silently</h2>
+        </div>
+        <button class="read-btn" onclick="ccMarkDone(7,this)">Mark read</button>
+      </div>
+      <div class="tldr">Chargebacks are automated penalties deducted from your payment without notice. They come from both FBA (inbound defects) and Vendor Central (compliance failures).</div>
+      <ul class="points">
+        <li><span class="bullet b-red">1</span><span><strong>FBA: Inbound defect chargebacks</strong> — triggered by labelling errors, wrong quantities, missing ASN, or prep failures. Check the Inbound Performance Report weekly.</span></li>
+        <li><span class="bullet b-red">2</span><span><strong>Vendor: Fill rate chargebacks</strong> — you confirmed X units on a PO but shipped fewer. Only confirm what you have in stock and can despatch on time.</span></li>
+        <li><span class="bullet b-red">3</span><span><strong>Vendor: On-time accuracy</strong> — shipment arrived outside the confirmed delivery window. Use Carrier Central to book the appointment and match your PO window exactly.</span></li>
+        <li><span class="bullet b-red">4</span><span><strong>Vendor: ASN accuracy</strong> — what you said was coming doesn't match what arrived. Always transmit the ASN after packing, not before, so counts are accurate.</span></li>
+        <li><span class="bullet b-amber">D</span><span><strong>Disputing chargebacks</strong> — the window is short (~30 days). Photograph open cartons before sealing. Photos plus packing lists are your evidence. Keep records tied to Box IDs and PO numbers.</span></li>
+      </ul>
+      <div class="remember"><strong>Bottom line:</strong> Prevention beats disputing every time. Build chargeback causes into your SOPs as explicit "do not do" items for your warehouse team.</div>
+    </div>
+
+    <!-- CC Card 8 -->
+    <div class="card" id="cc-card-8">
+      <div class="card-header">
+        <div class="card-meta">
+          <div class="topic-num">Topic 9 of 10 &middot; 1 min read</div>
+          <h2>3PL strategy — which orders go where</h2>
+        </div>
+        <button class="read-btn" onclick="ccMarkDone(8,this)">Mark read</button>
+      </div>
+      <div class="tldr">As a 3PL running Amazon for clients, your advantage is flexibility. Not everything should go through FBA — knowing which route to use for which order is what separates good 3PLs from great ones.</div>
+      <ul class="points">
+        <li><span class="bullet b-teal">A</span><span><span class="tag tag-blue" style="margin-right:6px;">FBA</span><strong>Fast-moving, lightweight B2C items.</strong> Prime badge roughly doubles conversion rates. Let Amazon handle last-mile at scale.</span></li>
+        <li><span class="bullet b-teal">B</span><span><span class="tag tag-amber" style="margin-right:6px;">FBM</span><strong>Slow-sellers, seasonal, or oversized items.</strong> Keep these in your warehouse. FBA storage fees on slow-movers silently erode your client's margin.</span></li>
+        <li><span class="bullet b-teal">C</span><span><span class="tag tag-amber" style="margin-right:6px;">FBM</span><strong>Bulk B2B wholesale orders.</strong> FBA is not designed for pallet-level B2B. Your 3PL infrastructure handles this better and cheaper.</span></li>
+        <li><span class="bullet b-teal">D</span><span><span class="tag tag-amber" style="margin-right:6px;">FBM</span><strong>High-value or fragile items.</strong> More control over packaging. Amazon's returns process can damage premium goods.</span></li>
+        <li><span class="bullet b-blue">E</span><span><strong>Onboarding a new client?</strong> Start with a small test FBA shipment (5–10 units) before committing full stock. Confirm it's received and goes live before scaling up.</span></li>
+      </ul>
+      <div class="remember"><strong>Weekly habit:</strong> Review each client's FBA stock. If anything hasn't sold in 60 days, consider pulling it back or running a promotion before storage fees mount.</div>
+    </div>
+
+    <!-- CC Card 9 -->
+    <div class="card" id="cc-card-9">
+      <div class="card-header">
+        <div class="card-meta">
+          <div class="topic-num">Topic 10 of 10 &middot; 1 min read</div>
+          <h2>Mintsoft and Amazon — making them talk to each other</h2>
+        </div>
+        <button class="read-btn" onclick="ccMarkDone(9,this)">Mark read</button>
+      </div>
+      <div class="tldr">Mintsoft is your warehouse's source of truth. Amazon is the sales channel. If they fall out of sync, you oversell, miss tracking uploads, or send the wrong stock. Automation is everything here.</div>
+      <ul class="points">
+        <li><span class="bullet b-teal">1</span><span><strong>Stock sync must be real-time.</strong> Every receipt and pick in Mintsoft should update available quantity in Seller Central immediately. Any lag = overselling risk.</span></li>
+        <li><span class="bullet b-teal">2</span><span><strong>Orders must flow automatically.</strong> Amazon FBM orders should appear in Mintsoft as pick tasks without manual input. Manual copy-paste is where fulfilment errors are born.</span></li>
+        <li><span class="bullet b-teal">3</span><span><strong>Tracking must push back automatically.</strong> The moment a carrier scan happens, Mintsoft should upload tracking to Seller Central. This protects your Valid Tracking Rate metric.</span></li>
+        <li><span class="bullet b-teal">4</span><span><strong>Labels should print from Mintsoft.</strong> FNSKU labels and Box ID labels generated inside Mintsoft — not manually in Seller Central. Manual label entry is the #1 source of warehouse errors.</span></li>
+        <li><span class="bullet b-amber">!</span><span><strong>Map every SKU before going live.</strong> Each Amazon FNSKU must have a matching internal SKU in Mintsoft. A single mapping error means orders fail silently or stock gets miscounted.</span></li>
+      </ul>
+      <div class="remember"><strong>Before going live with a new client:</strong> Test with a dummy order end-to-end — place on Amazon, watch it appear in Mintsoft, despatch it, confirm tracking appears in Seller Central within minutes.</div>
+    </div>
+
+  </div><!-- /crash -->
+
+
+  <!-- ══════════════════════════════════════════════
+       OVERVIEW
+  ══════════════════════════════════════════════ -->
+  <div id="sec-overview" class="section">
+
+    <div class="card">
+      <div class="badge badge-blue">The big picture</div>
+      <h2>Amazon in plain English</h2>
+      <p>Amazon has two completely different ways to work with it. Think of it like choosing between being a supplier to a supermarket, or renting shelf space in that supermarket and running your own mini-shop inside it.</p>
+    </div>
+
+    <div class="compare-grid">
+      <div class="compare-card">
+        <div class="badge badge-purple">1P &middot; Vendor Central</div>
+        <h2>You are the supplier</h2>
+        <p>Amazon sends you a Purchase Order. You fulfil it. Amazon sells to the customer under their brand. You get paid per PO — simple, but you lose control over pricing and listings.</p>
+        <p style="font-size:12px;color:var(--text-secondary);"><strong>Best for:</strong> Large brands, established products, high-volume wholesale</p>
+        <div class="pros-cons">
+          <div class="pro-item">Stable revenue via POs</div>
+          <div class="con-item">Amazon sets the price</div>
+          <div class="pro-item">Amazon handles post-ship</div>
+          <div class="con-item">Brutal chargeback system</div>
+          <div class="pro-item">"Sold by Amazon" badge</div>
+          <div class="con-item">Invite-only access</div>
+        </div>
+      </div>
+      <div class="compare-card featured">
+        <div class="badge badge-blue">3P &middot; Seller Central (FBA)</div>
+        <h2>You are the retailer</h2>
+        <p>You own the stock, list the product, set your price, and send inventory to Amazon's warehouses. When it sells, Amazon picks, packs and ships it. You pay fees but keep control.</p>
+        <p style="font-size:12px;color:var(--text-secondary);"><strong>Best for:</strong> 3PLs, brands wanting control, mixed B2B/B2C</p>
+        <div class="pros-cons">
+          <div class="pro-item">You control pricing</div>
+          <div class="con-item">Storage fees apply</div>
+          <div class="pro-item">Prime badge = more sales</div>
+          <div class="con-item">Strict prep requirements</div>
+          <div class="pro-item">Scales easily</div>
+          <div class="con-item">Account suspension risk</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="badge badge-teal">For 3PLs: the hybrid strategy</div>
+      <h2>Your recommended approach</h2>
+      <div class="workflow-step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h4>Fast-moving B2C items &rarr; FBA</h4>
+          <p>Pack master cartons, ship to Amazon FCs. Amazon handles Prime delivery, customer service, and returns. You benefit from their logistics network without the last-mile cost.</p>
+        </div>
+      </div>
+      <div class="workflow-step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h4>Bulk / B2B wholesale &rarr; FBM (your 3PL)</h4>
+          <p>Fulfil large B2B orders from your own warehouse. FBA fees make bulk orders uneconomical. Your 3PL infrastructure already handles this well.</p>
+        </div>
+      </div>
+      <div class="workflow-step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h4>Slow-moving / oversize stock &rarr; 3PL</h4>
+          <p>Don't let slow stock sit in Amazon FCs. Long-term storage fees (after 365 days) can be significant. Keep this stock in your own warehouse and use FBM for these orders.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert alert-info">
+      <strong>Key distinction:</strong> FBA = you send stock to Amazon, they store and ship it. FBM = you keep the stock, you ship it. Vendor Central = Amazon buys from you wholesale. Most 3PLs operate FBA + FBM together.
+    </div>
+
+  </div><!-- /overview -->
+
+
+  <!-- ══════════════════════════════════════════════
+       FBA DEEP DIVE
+  ══════════════════════════════════════════════ -->
+  <div id="sec-fba" class="section">
+
+    <div class="card">
+      <div class="badge badge-blue">FBA step by step</div>
+      <h2>How FBA actually works</h2>
+      <div class="workflow-step"><div class="step-num">1</div><div class="step-content"><h4>Create a Shipping Plan in Seller Central</h4><p>You tell Amazon what you're sending, how many units, and from where. Amazon assigns Fulfilment Centres — sometimes one, sometimes several. You cannot choose which FC.</p></div></div>
+      <div class="workflow-step"><div class="step-num">2</div><div class="step-content"><h4>Label every unit with an FNSKU</h4><p>Amazon gives each of your products a unique barcode called an FNSKU (Fulfillment Network SKU). Every single unit needs this label. This is different from the manufacturer's UPC/EAN barcode.</p></div></div>
+      <div class="workflow-step"><div class="step-num">3</div><div class="step-content"><h4>Prep units to Amazon's spec</h4><p>Liquids need poly-bags. Fragiles need bubble wrap. Small items need suffocation-warning bags. Oversize needs extra reinforcement. Rules are product-category specific.</p></div></div>
+      <div class="workflow-step"><div class="step-num">4</div><div class="step-content"><h4>Pack master cartons and label boxes</h4><p>Each carton gets an Amazon Box ID label. Seal with H-tape method. No label on top or corner — always on the flat side of the box.</p></div></div>
+      <div class="workflow-step"><div class="step-num">5</div><div class="step-content"><h4>Send ASN and book carrier</h4><p>Transmit your Advanced Shipping Notice before the goods leave your warehouse. Book UPS, FedEx, or Amazon's Partnered Carrier (cheapest for most shipments).</p></div></div>
+      <div class="workflow-step"><div class="step-num">6</div><div class="step-content"><h4>Amazon receives and checks in</h4><p>Amazon scans, counts, and puts away your stock. This takes 1–5 business days typically. You'll see inventory go "available" in Seller Central. Any discrepancies are flagged here.</p></div></div>
+      <div class="workflow-step"><div class="step-num">7</div><div class="step-content"><h4>Items sell &rarr; Amazon ships &rarr; you get paid</h4><p>Amazon picks, packs, ships, and handles returns. You get paid every 2 weeks. Fees are deducted automatically.</p></div></div>
+    </div>
+
+    <div class="card">
+      <h2>FBA fees — what you actually pay</h2>
+      <div class="table-wrap">
+        <table>
+          <tr><th>Fee type</th><th>What it is</th><th>How to minimise</th></tr>
+          <tr><td><strong>Fulfilment fee</strong></td><td>Charged per unit sold. Covers pick, pack, ship, and returns handling. Based on size/weight.</td><td>Keep products lightweight and compact. Review size tier thresholds.</td></tr>
+          <tr><td><strong>Monthly storage</strong></td><td>Jan–Sep: lower rate. Oct–Dec: peak rate doubles. Based on cubic feet of space used.</td><td>Don't overstock FBA. Pull slow-movers back before October.</td></tr>
+          <tr><td><strong>Long-term storage</strong></td><td>Charged on stock sitting in FC for 365+ days. Very expensive.</td><td>Set reorder minimums. Use removal orders for slow-movers before the 365-day mark.</td></tr>
+          <tr><td><strong>Inbound placement</strong></td><td>New in 2024 — fee for Amazon to distribute your stock across FCs.</td><td>Send to multiple FCs yourself to avoid this fee.</td></tr>
+          <tr><td><strong>Prep / labelling</strong></td><td>If Amazon has to prep or re-label your goods because you sent them wrong.</td><td>Do it right first time. Follow prep guidelines per category.</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="alert alert-warn">
+      <strong>Watch out for Q4:</strong> Amazon's storage fees roughly double from October to December. If you're sending stock to FBA, make sure it sells through before Christmas or pull it back. Dead stock in Q4 will cost you.
+    </div>
+
+    <div class="card">
+      <h2>FBA vs FBM — when to use which</h2>
+      <div class="table-wrap">
+        <table>
+          <tr><th>Scenario</th><th>Use</th><th>Reason</th></tr>
+          <tr><td>Fast-selling, light product, B2C</td><td><span class="tag tag-blue">FBA</span></td><td>Prime badge drives conversion. Amazon handles scale.</td></tr>
+          <tr><td>Slow seller or seasonal</td><td><span class="tag tag-amber">FBM</span></td><td>Avoid storage fees sitting in Amazon FC.</td></tr>
+          <tr><td>Heavy / bulky / oversize</td><td><span class="tag tag-amber">FBM</span></td><td>FBA fulfilment fees for oversize items eat margin.</td></tr>
+          <tr><td>B2B wholesale pallet order</td><td><span class="tag tag-amber">FBM</span></td><td>FBA not designed for bulk wholesale. Use your 3PL.</td></tr>
+          <tr><td>High-value, fragile item</td><td><span class="tag tag-amber">FBM</span></td><td>More control over packaging. Amazon's returns process can damage high-value goods.</td></tr>
+          <tr><td>New product launch</td><td><span class="tag tag-blue">FBA</span></td><td>Prime badge improves visibility and conversion when building reviews.</td></tr>
+        </table>
+      </div>
+    </div>
+
+  </div><!-- /fba -->
+
+
+  <!-- ══════════════════════════════════════════════
+       VENDOR CENTRAL
+  ══════════════════════════════════════════════ -->
+  <div id="sec-vendor" class="section">
+
+    <div class="card">
+      <div class="badge badge-purple">Vendor Central</div>
+      <h2>How Vendor Central works</h2>
+      <p>Vendor Central is invite-only. Amazon contacts you (or your client) and offers to buy products wholesale. From that point, Amazon is your customer — not the end consumer.</p>
+    </div>
+
+    <div class="card">
+      <h2>The PO lifecycle — step by step</h2>
+      <div class="workflow-step"><div class="step-num">1</div><div class="step-content"><h4>Amazon sends a Purchase Order (PO)</h4><p>You receive a PO in Vendor Central. It specifies exactly what products, quantities, and prices Amazon wants. You have a window (usually 7 days) to accept or reject.</p></div></div>
+      <div class="workflow-step"><div class="step-num">2</div><div class="step-content"><h4>Confirm or cancel line items</h4><p>You can confirm full quantities or partially cancel. Do not confirm what you cannot ship on time. Late or short shipments generate automatic chargebacks.</p></div></div>
+      <div class="workflow-step"><div class="step-num">3</div><div class="step-content"><h4>Prepare to Amazon's Vendor Compliance spec</h4><p>Unlike FBA, Vendor has very specific pallet and carton requirements. Labels, stacking patterns, and pallet dimensions are prescribed. Deviations = chargebacks.</p></div></div>
+      <div class="workflow-step"><div class="step-num">4</div><div class="step-content"><h4>Book delivery slot and transmit ASN</h4><p>You must book a delivery appointment with the destination FC. Send your ASN before the truck leaves. Amazon FCs can refuse unannounced deliveries.</p></div></div>
+      <div class="workflow-step"><div class="step-num">5</div><div class="step-content"><h4>Amazon receives and pays you</h4><p>Payment terms are typically Net 30, 60, or 90 days. Amazon may charge back against invoices for compliance violations, shortages, or late delivery before paying.</p></div></div>
+    </div>
+
+    <div class="card">
+      <div class="badge badge-red">The chargeback problem</div>
+      <h2>Vendor chargebacks explained</h2>
+      <p>Chargebacks are Amazon's automated penalty system. They are triggered without human review. By the time you notice them, money has already been deducted from your payment.</p>
+      <div class="table-wrap">
+        <table>
+          <tr><th>Chargeback type</th><th>Common trigger</th><th>Prevention</th></tr>
+          <tr><td>PO on-time accuracy</td><td>Shipment arrived late or early outside the confirmed window</td><td>Only confirm what you can ship in the window. Use Carrier Central to book.</td></tr>
+          <tr><td>Fill rate</td><td>Shipped fewer units than confirmed on the PO</td><td>Have live stock availability before confirming PO quantities.</td></tr>
+          <tr><td>ASN accuracy</td><td>What was on the ASN didn't match what arrived</td><td>Count twice. Transmit ASN after packing, not before.</td></tr>
+          <tr><td>Prep &amp; packaging</td><td>Wrong label position, wrong pallet type, wrong carton size</td><td>Create laminated spec sheets for each client. Visual SOPs at the packing bench.</td></tr>
+          <tr><td>Carton content label</td><td>Missing or illegible carton label</td><td>Print 2 labels per carton. Attach to the side, not the top.</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="alert alert-danger">
+      <strong>Vendor chargebacks are automatic and ruthless.</strong> Amazon doesn't call you before deducting. You dispute them in Vendor Central after the fact. The dispute window is short. Your best defence is getting it right first time, every time.
+    </div>
+
+    <div class="card">
+      <h2>FBA vs Vendor Central — side by side</h2>
+      <div class="table-wrap">
+        <table>
+          <tr><th></th><th>FBA (Seller Central)</th><th>Vendor Central</th></tr>
+          <tr><td>Access</td><td><span class="tag tag-green">Open to all</span></td><td><span class="tag tag-amber">Invite only</span></td></tr>
+          <tr><td>You sell to</td><td>End customers</td><td>Amazon (wholesale)</td></tr>
+          <tr><td>Pricing control</td><td><span class="tag tag-green">You set the price</span></td><td><span class="tag tag-red">Amazon sets the price</span></td></tr>
+          <tr><td>Listing control</td><td><span class="tag tag-green">You manage listings</span></td><td><span class="tag tag-red">Amazon manages</span></td></tr>
+          <tr><td>Cash flow</td><td>Paid fortnightly after sales</td><td>Paid on PO terms (Net 30–90)</td></tr>
+          <tr><td>Prep requirements</td><td>Per-unit FNSKU + category prep</td><td>Full pallet / carton compliance</td></tr>
+          <tr><td>Risk</td><td>Storage fees + account health</td><td>Chargebacks + margin erosion</td></tr>
+        </table>
+      </div>
+    </div>
+
+  </div><!-- /vendor -->
+
+
+  <!-- ══════════════════════════════════════════════
+       WAREHOUSE OPS
+  ══════════════════════════════════════════════ -->
+  <div id="sec-warehouse" class="section">
+
+    <div class="card">
+      <div class="badge badge-teal">Warehouse operations</div>
+      <h2>What your warehouse team needs to know</h2>
+      <p>Amazon is unforgiving about prep and labelling. A single mislabelled box can cause your entire shipment to be rejected, quarantined, or charged back. These aren't suggestions — they're requirements.</p>
+    </div>
+
+    <div class="card">
+      <h2>Labelling rules</h2>
+      <div class="table-wrap">
+        <table>
+          <tr><th>Label</th><th>What it is</th><th>Where it goes</th><th>Common mistake</th></tr>
+          <tr><td><strong>FNSKU</strong></td><td>Amazon's unique unit barcode. Generated in Seller Central. Ties the unit to your seller account.</td><td>On the unit itself — over the UPC/EAN if needed</td><td>Using the manufacturer UPC instead. This causes commingling with other sellers' stock.</td></tr>
+          <tr><td><strong>Amazon Box ID</strong></td><td>Unique ID for each master carton. Generated when you create a shipping plan.</td><td>Flat side of the carton. NOT the corner or top.</td><td>Printing on the top flap so the scanner can't read it flat.</td></tr>
+          <tr><td><strong>Vendor carton label</strong></td><td>Used for Vendor Central shipments. Amazon specifies the exact label format.</td><td>Per Vendor Central spec — usually the long side of the carton</td><td>Using FBA labels on a Vendor shipment (completely different systems).</td></tr>
+          <tr><td><strong>Pallet label</strong></td><td>Required for palletised Vendor Central deliveries</td><td>All 4 sides of the pallet, top label too</td><td>Labelling only 2 sides. Amazon requires all 4.</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Prep requirements by product type</h2>
+      <div class="table-wrap">
+        <table>
+          <tr><th>Product type</th><th>Required prep</th><th>Extra notes</th></tr>
+          <tr><td>Liquids</td><td>Poly-bag sealed + suffocation warning if bag is larger than 5 inches</td><td>Cap must be secure. Seal with secondary lid if possible.</td></tr>
+          <tr><td>Fragile / glass</td><td>Bubble wrap, min 2 inches on all sides.</td><td>The "no shake" rule: if you can feel movement when shaking the box, add more void fill.</td></tr>
+          <tr><td>Apparel / soft goods</td><td>Poly-bag sealed. Suffocation warning if aperture &gt; 5 inches.</td><td>Items with more than one piece must be bagged together as a set.</td></tr>
+          <tr><td>Small items</td><td>Poly-bag or case-packed. Must not fall through FC conveyors.</td><td>Any unit smaller than 2.5cm on any side must be packaged so it's not loose.</td></tr>
+          <tr><td>Sharp items</td><td>Must be secured so they can't pierce through the outer packaging</td><td>Use rigid inner packaging or reinforced poly-bag.</td></tr>
+          <tr><td>Multi-packs / bundles</td><td>"Sold as set — do not separate" sticker on each unit</td><td>Each piece in a bundle must still be labelled with the bundle FNSKU.</td></tr>
+          <tr><td>Standard</td><td>FNSKU label, carton sealed with H-tape</td><td>Even "simple" products need their UPC covered and FNSKU applied.</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Carton packing rules</h2>
+      <div class="workflow-step"><div class="step-num">1</div><div class="step-content"><h4>Weight limit: 23kg (50lb) per carton</h4><p>Standard FBA carton maximum. Anything over requires "Team Lift" labelling. Vendor Central may have different limits — check each PO.</p></div></div>
+      <div class="workflow-step"><div class="step-num">2</div><div class="step-content"><h4>H-tape sealing method</h4><p>Seal both the top and bottom seams plus the two side edges (forming an H shape) with at least 2-inch wide tape. This prevents carton collapse on conveyor belts.</p></div></div>
+      <div class="workflow-step"><div class="step-num">3</div><div class="step-content"><h4>Remove or cover all old labels</h4><p>Old barcodes from previous shipments must be covered or removed. Amazon's scanners will pick up any visible barcode and may mislabel your shipment.</p></div></div>
+      <div class="workflow-step"><div class="step-num">4</div><div class="step-content"><h4>Each carton: one SKU only (unless mixed carton)</h4><p>Amazon prefers single-SKU cartons. If creating a mixed carton, you must declare this in the shipping plan and list every SKU and quantity inside.</p></div></div>
+      <div class="workflow-step"><div class="step-num">5</div><div class="step-content"><h4>Take photos before sealing</h4><p>Photograph the open carton before sealing it. This is your evidence if Amazon raises a discrepancy. Save photos tied to the Box ID.</p></div></div>
+    </div>
+
+    <div class="alert alert-success">
+      <strong>Pro tip:</strong> Create a laminated visual guide for each product category and pin it above the relevant packing station. Warehouse staff should not have to look up rules — the correct prep should be visible at the point of packing.
+    </div>
+
+  </div><!-- /warehouse -->
+
+
+  <!-- ══════════════════════════════════════════════
+       CHECKLISTS
+  ══════════════════════════════════════════════ -->
+  <div id="sec-checklist" class="section">
+
+    <div class="card">
+      <div class="badge badge-teal">Interactive checklist</div>
+      <h2>FBA pre-shipment checklist</h2>
+      <p style="margin-bottom:1rem;">Use this before every FBA shipment leaves your warehouse. Tick each item as you complete it.</p>
+      <ul class="checklist" id="fba-list">
+        <li><div class="check-box" onclick="chkToggle(this)"></div><div class="check-label"><div>Shipping Plan created in Seller Central</div><div class="why">Required before any units are labelled — the plan generates your FNSKUs and Box IDs</div></div></li>
+        <li><div class="check-box" onclick="chkToggle(this)"></div><div class="check-label"><div>Every unit has an FNSKU label (not just UPC)</div><div class="why">Without FNSKU, units may be commingled or rejected</div></div></li>
+        <li><div class="check-box" onclick="chkToggle(this)"></div><div class="check-label"><div>All existing barcodes covered or removed</div><div class="why">Stray barcodes cause scanning errors at Amazon FCs</div></div></li>
+        <li><div class="check-box" onclick="chkToggle(this)"></div><div class="check-label"><div>Prep requirements applied per product category</div><div class="why">Poly-bags, bubble wrap, suffocation warnings as applicable</div></div></li>
+        <li><div class="check-box" onclick="chkToggle(this)"></div><div class="check-label"><div>Cartons sealed with H-tape method</div><div class="why">Prevents box failure on Amazon conveyor systems</div></div></li>
+        <li><div class="check-box" onclick="chkToggle(this)"></div><div class="check-label"><div>All cartons under 23kg weight limit</div><div class="why">Overweight cartons may be refused or handled incorrectly</div></div></li>
+        <li><div class="check-box" onclick="chkToggle(this)"></div><div class="check-label"><div>Amazon Box ID label on flat side of every carton</div><div class="why">Not on top or corner — must be scannable flat</div></div></li>
+        <li><div class="check-box" onclick="chkToggle(this)"></div><div class="check-label"><div>Photos taken of open cartons before sealing</div><div class="why">Evidence for discrepancy disputes with Amazon</div></div></li>
+        <li><div class="check-box" onclick="chkToggle(this)"></div><div class="check-label"><div>Carton counts and unit counts match the Shipping Plan</div><div class="why">Discrepancies at FC cause receiving delays and potential chargebacks</div></div></li>
+        <li><div class="check-box" onclick="chkToggle(this)"></div><div class="check-label"><div>ASN transmitted from Mintsoft to Amazon before despatch</div><div class="why">Amazon needs to pre-receive your stock. Late ASN = receiving delay</div></div></li>
+        <li><div class="check-box" onclick="chkToggle(this)"></div><div class="check-label"><div>Carrier booked and tracking number recorded</div><div class="why">Must enter carrier tracking into Seller Central to confirm shipment</div></div></li>
+        <li><div class="check-box" onclick="chkToggle(this)"></div><div class="check-label"><div>Shipment marked as "Shipped" in Seller Central</div><div class="why">Amazon won't expect the delivery until you confirm it as shipped</div></div></li>
+      </ul>
+      <div class="progress-row">
+        <span class="prog-text" id="fba-prog-text">0 of 12 complete</span>
+        <div class="prog-track"><div class="prog-bar" id="fba-prog-bar" style="width:0%;background:#1D9E75;"></div></div>
+        <button class="reset-btn" onclick="resetList('fba-list','fba-prog-bar','fba-prog-text',12)">Reset</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="badge badge-purple">Vendor Central</div>
+      <h2>Vendor PO fulfilment checklist</h2>
+      <p style="margin-bottom:1rem;">Use this when fulfilling an Amazon Vendor Central purchase order.</p>
+      <ul class="checklist" id="vendor-list">
+        <li><div class="check-box" onclick="chkToggle(this)"></div><div class="check-label"><div>PO accepted in Vendor Central within the confirmation window</div><div class="why">Missed window = auto-cancellation, which may affect your vendor scorecard</div></div></li>
+        <li><div class="check-box" onclick="chkToggle(this)"></div><div class="check-label"><div>Stock availability confirmed before accepting PO quantities</div><div class="why">Short-shipping a confirmed PO triggers a fill-rate chargeback</div></div></li>
+        <li><div class="check-box" onclick="chkToggle(this)"></div><div class="check-label"><div>Vendor Compliance spec sheet reviewed for this destination FC</div><div class="why">Different FCs can have different requirements. Don't assume.</div></div></li>
+        <li><div class="check-box" onclick="chkToggle(this)"></div><div class="check-label"><div>Carton labels printed and positioned per spec (usually long side)</div><div class="why">Wrong placement triggers packaging chargeback</div></div></li>
+        <li><div class="check-box" onclick="chkToggle(this)"></div><div class="check-label"><div>Pallet labels on all 4 sides plus top</div><div class="why">Amazon FCs require all 4 sides labelled for dock scanning</div></div></li>
+        <li><div class="check-box" onclick="chkToggle(this)"></div><div class="check-label"><div>Pallet stacking pattern matches Vendor spec</div><div class="why">Incorrect stacking = structural rejection and potential chargeback</div></div></li>
+        <li><div class="check-box" onclick="chkToggle(this)"></div><div class="check-label"><div>ASN transmitted before truck departs</div><div class="why">Vendor Central ASN is separate from FBA. Must be submitted via EDI or Vendor Central portal.</div></div></li>
+        <li><div class="check-box" onclick="chkToggle(this)"></div><div class="check-label"><div>Delivery appointment booked at destination FC</div><div class="why">Amazon FCs will refuse unannounced deliveries. Book via Carrier Central.</div></div></li>
+        <li><div class="check-box" onclick="chkToggle(this)"></div><div class="check-label"><div>Invoice submitted in Vendor Central after shipment</div><div class="why">You don't get paid until the invoice is submitted and matched to the PO</div></div></li>
+        <li><div class="check-box" onclick="chkToggle(this)"></div><div class="check-label"><div>Delivery and receipt confirmation checked in Vendor Central</div><div class="why">Verify Amazon received what you sent. Raise discrepancy if counts differ.</div></div></li>
+      </ul>
+      <div class="progress-row">
+        <span class="prog-text" id="vendor-prog-text">0 of 10 complete</span>
+        <div class="prog-track"><div class="prog-bar" id="vendor-prog-bar" style="width:0%;background:#534AB7;"></div></div>
+        <button class="reset-btn" onclick="resetList('vendor-list','vendor-prog-bar','vendor-prog-text',10)">Reset</button>
+      </div>
+    </div>
+
+  </div><!-- /checklist -->
+
+
+  <!-- ══════════════════════════════════════════════
+       METRICS
+  ══════════════════════════════════════════════ -->
+  <div id="sec-metrics" class="section">
+
+    <div class="card">
+      <div class="badge badge-blue">Account health</div>
+      <h2>The metrics that matter — and what happens if you miss them</h2>
+      <p>Amazon monitors your account health in real-time. These metrics are visible in Seller Central under Account Health. Fall below thresholds and Amazon may suppress your listings or suspend your account.</p>
+    </div>
+
+    <div class="metric-grid">
+      <div class="metric-card"><div class="label">Order Defect Rate</div><div class="value metric-good">&lt;1%</div><div class="desc">Target threshold</div></div>
+      <div class="metric-card"><div class="label">Pre-Fulfil Cancellation</div><div class="value metric-good">&lt;2.5%</div><div class="desc">Target threshold</div></div>
+      <div class="metric-card"><div class="label">Valid Tracking Rate</div><div class="value metric-good">&gt;95%</div><div class="desc">Target threshold</div></div>
+    </div>
+
+    <div class="card">
+      <h2>Metric breakdown</h2>
+      <div class="table-wrap">
+        <table>
+          <tr><th>Metric</th><th>What causes it to worsen</th><th>How to fix it</th></tr>
+          <tr><td><strong>Order Defect Rate (ODR)</strong></td><td>Negative feedback, A-to-Z claims, credit card chargebacks</td><td>For FBM: fast despatch, accurate tracking. For FBA: ODR usually caused by listing issues (wrong description, wrong images).</td></tr>
+          <tr><td><strong>Pre-Fulfil Cancellation Rate</strong></td><td>Cancelling FBM orders because you ran out of stock</td><td>Keep Mintsoft stock levels synced to Seller Central in real-time. Never oversell. Set a safety stock buffer.</td></tr>
+          <tr><td><strong>Valid Tracking Rate (VTR)</strong></td><td>FBM orders despatched without a tracking number, or with invalid carrier codes</td><td>Automate tracking upload from Mintsoft to Seller Central via API. Never enter tracking manually.</td></tr>
+          <tr><td><strong>Inventory Performance Index (IPI)</strong></td><td>Too much slow-moving stock in FCs, low sell-through rate, stranded inventory</td><td>Review weekly. Remove stranded listings. Pull slow-movers before the 365-day long-term storage threshold.</td></tr>
+          <tr><td><strong>Inbound Defect Rate</strong></td><td>Labelling errors, prep failures, wrong quantities, late ASN</td><td>Weekly review of Inbound Performance Report. Trace each defect back to the packing station responsible.</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="badge badge-amber">Stranded inventory</div>
+      <h2>A hidden cost most warehouses ignore</h2>
+      <p>Stranded inventory is stock sitting in Amazon FCs that has no active listing attached. It's not being sold but you're still paying storage fees for it.</p>
+      <div class="workflow-step"><div class="step-num" style="background:#FCEBEB;color:#A32D2D;">!</div><div class="step-content"><h4>Listing was closed or deleted</h4><p>If your client's Amazon listing was closed (expired promotion, policy violation, out of stock trigger), stock becomes stranded. Fix: relist or create a removal order.</p></div></div>
+      <div class="workflow-step"><div class="step-num" style="background:#FCEBEB;color:#A32D2D;">!</div><div class="step-content"><h4>FNSKU mismatch</h4><p>Stock was sent with the wrong FNSKU — doesn't match any active listing. Amazon can't sell it. Raise a case with Seller Support with photos as evidence.</p></div></div>
+      <div class="workflow-step"><div class="step-num" style="background:#FCEBEB;color:#A32D2D;">!</div><div class="step-content"><h4>Price alert or policy issue</h4><p>Amazon may suppress a listing if the price looks wrong or if there's a policy flag. Check the Manage Inventory page for listing status and resolve the flag.</p></div></div>
+    </div>
+
+    <div class="alert alert-warn">
+      <strong>Weekly task for your manager:</strong> Check the "Fix Stranded Inventory" report in Seller Central every Monday morning. Any stranded stock is costing you storage fees while making £0. Resolve or remove within the week.
+    </div>
+
+  </div><!-- /metrics -->
+
+
+  <!-- ══════════════════════════════════════════════
+       MINTSOFT
+  ══════════════════════════════════════════════ -->
+  <div id="sec-mintsoft" class="section">
+
+    <div class="card">
+      <div class="badge badge-teal">Mintsoft integration</div>
+      <h2>Connecting Mintsoft to Amazon</h2>
+      <p>Mintsoft is your source of truth for stock levels, order processing, and despatch. The key is to make sure Amazon and Mintsoft stay in sync. Any gap between the two causes overselling, misfulfilled orders, or incorrect tracking.</p>
+    </div>
+
+    <div class="card">
+      <h2>What Mintsoft should do automatically</h2>
+      <div class="workflow-step"><div class="step-num">1</div><div class="step-content"><h4>Real-time stock sync to Seller Central</h4><p>Every time a unit is received, picked, or despatched in Mintsoft, the quantity on Seller Central should update automatically. A delay of even a few hours can cause overselling during busy periods.</p></div></div>
+      <div class="workflow-step"><div class="step-num">2</div><div class="step-content"><h4>Order import from Amazon</h4><p>FBM orders placed on Amazon should flow directly into Mintsoft as a pick task. No manual copy-paste. Manual data entry is the number one source of fulfilment errors.</p></div></div>
+      <div class="workflow-step"><div class="step-num">3</div><div class="step-content"><h4>Automated label generation</h4><p>Mintsoft should generate all despatch labels. For FBA shipments, it should produce both the carrier label and the Amazon Box ID label from within the system. Never print labels manually in Seller Central for high-volume operations.</p></div></div>
+      <div class="workflow-step"><div class="step-num">4</div><div class="step-content"><h4>Tracking number push-back to Amazon</h4><p>The moment a carrier scan creates a tracking number, Mintsoft should automatically push it to Amazon Seller Central. This is what keeps your Valid Tracking Rate above 95%.</p></div></div>
+      <div class="workflow-step"><div class="step-num">5</div><div class="step-content"><h4>ASN generation for FBA inbound shipments</h4><p>When packing FBA cartons, Mintsoft should generate the ASN and transmit it to Amazon before the goods leave your dock. Check that your Mintsoft Amazon integration supports this — not all setups have this configured out of the box.</p></div></div>
+    </div>
+
+    <div class="card">
+      <h2>Mintsoft setup checklist for Amazon</h2>
+      <div class="table-wrap">
+        <table>
+          <tr><th>Configuration</th><th>Status check</th></tr>
+          <tr><td>Amazon Seller Central API connected to Mintsoft</td><td>Test by creating a dummy order on Amazon and checking if it appears in Mintsoft within 5 minutes</td></tr>
+          <tr><td>SKU mapping: Mintsoft SKUs matched to Amazon FNSKUs</td><td>Every Amazon ASIN/FNSKU must have a matching SKU in Mintsoft. Mismatches cause orders to fail or go unprocessed.</td></tr>
+          <tr><td>Stock feed: Mintsoft pushing available qty to Amazon</td><td>Manually adjust stock in Mintsoft and confirm Seller Central updates within the hour</td></tr>
+          <tr><td>Carrier integration: tracking auto-uploaded after scan</td><td>Check last 10 FBM orders — does each have valid tracking showing in Seller Central?</td></tr>
+          <tr><td>FBA label templates configured</td><td>Test-print FNSKU and Box ID labels. Verify barcode scans correctly before using in production.</td></tr>
+          <tr><td>Returns processing flow defined</td><td>When Amazon sends a return back, does Mintsoft receive a task to inspect and restock or quarantine the unit?</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="alert alert-info">
+      <strong>Important:</strong> Mintsoft has an Amazon marketplace integration but the depth of features depends on how it was set up. If your ASN transmission or stock sync isn't working, contact Mintsoft support to confirm the Amazon connection is fully configured — don't assume it's running just because orders are coming through.
+    </div>
+
+    <div class="card">
+      <h2>Onboarding a new 3PL client onto Amazon via Mintsoft</h2>
+      <div class="workflow-step"><div class="step-num">1</div><div class="step-content"><h4>Gather client's Seller Central credentials or sub-account access</h4><p>You'll need either their full login or a user-permission sub-account. Use "User Permissions" in Seller Central to give your team the minimum access needed.</p></div></div>
+      <div class="workflow-step"><div class="step-num">2</div><div class="step-content"><h4>Map their ASINs/FNSKUs to your Mintsoft SKUs</h4><p>Export their FNSKU list from Seller Central. Map each one to the corresponding internal SKU in Mintsoft. This is the foundation of everything — errors here cascade throughout the operation.</p></div></div>
+      <div class="workflow-step"><div class="step-num">3</div><div class="step-content"><h4>Set up prep templates per product category</h4><p>For each product type, document the prep requirement and store it as a Mintsoft pick/pack instruction. Staff see this on their screen when processing the order.</p></div></div>
+      <div class="workflow-step"><div class="step-num">4</div><div class="step-content"><h4>Run a test FBA shipment before going live</h4><p>Send a small test shipment of 5–10 units before committing full stock. Verify they are received correctly, inventory shows as available in Seller Central, and no inbound defects are flagged.</p></div></div>
+      <div class="workflow-step"><div class="step-num">5</div><div class="step-content"><h4>Set up weekly reporting cadence with the client</h4><p>Share a weekly summary of: units in FBA, units in your 3PL, pending inbound shipments, IPI score, any account health flags, and stranded inventory. This builds trust and catches issues before they escalate.</p></div></div>
+    </div>
+
+  </div><!-- /mintsoft -->
+
+</div><!-- /container -->
+
+<footer class="page-footer">
+  Amazon Operations Guide &mdash; FBA, Vendor Central &amp; 3PL &mdash; For internal warehouse use
+</footer>
+
+<script>
+  function showSection(name, btn) {
+    document.querySelectorAll('.section').forEach(function(s){ s.classList.remove('active'); });
+    document.querySelectorAll('.snav-btn').forEach(function(b){ b.classList.remove('active'); });
+    document.getElementById('sec-' + name).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  var ccDone = new Set();
+  var ccTotal = 10;
+
+  function ccMarkDone(i, btn) {
+    ccDone.add(i);
+    btn.textContent = 'Read';
+    btn.classList.add('done-btn');
+    var nav = document.getElementById('topic-nav').children[i];
+    nav.classList.add('done');
+    var pct = Math.round(ccDone.size / ccTotal * 100);
+    document.getElementById('cc-prog-fill').style.width = pct + '%';
+    document.getElementById('cc-prog-text').textContent = ccDone.size + ' of ' + ccTotal + ' read';
+    if (ccDone.size === ccTotal) {
+      document.getElementById('cc-all-done').style.display = 'block';
+    }
+  }
+
+  function jumpTo(i, btn) {
+    document.querySelectorAll('.tn').forEach(function(b){ b.classList.remove('active'); });
+    btn.classList.add('active');
+    var card = document.getElementById('cc-card-' + i);
+    if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function chkToggle(box) {
+    box.classList.toggle('checked');
+    var label = box.nextElementSibling;
+    label.classList.toggle('done', box.classList.contains('checked'));
+    var list = box.closest('.checklist');
+    var total = list.querySelectorAll('.check-box').length;
+    var done = list.querySelectorAll('.check-box.checked').length;
+    var listId = list.id;
+    var barId = listId.replace('-list', '-prog-bar');
+    var progId = listId.replace('-list', '-prog-text');
+    var bar = document.getElementById(barId);
+    var prog = document.getElementById(progId);
+    if (bar) bar.style.width = Math.round(done / total * 100) + '%';
+    if (prog) prog.textContent = done + ' of ' + total + ' complete';
+  }
+
+  function resetList(listId, barId, progId, total) {
+    document.getElementById(listId).querySelectorAll('.check-box').forEach(function(b){
+      b.classList.remove('checked');
+      b.nextElementSibling.classList.remove('done');
+    });
+    document.getElementById(barId).style.width = '0%';
+    document.getElementById(progId).textContent = '0 of ' + total + ' complete';
+  }
+</script>
+</body>
+</html>
